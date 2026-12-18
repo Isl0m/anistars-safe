@@ -2,6 +2,7 @@
 const nextConfig = {
   allowedDevOrigins: ["devislom.a.pinggy.link"],
   images: {
+    unoptimized: process.env.DEV_IMAGES_DIRECT === "1",
     minimumCacheTTL: 604800,
     remotePatterns: [
       {
