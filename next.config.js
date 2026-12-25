@@ -4,6 +4,7 @@ const nextConfig = {
   images: {
     unoptimized: process.env.DEV_IMAGES_DIRECT === "1",
     minimumCacheTTL: 604800,
+    qualities: [90],
     remotePatterns: [
       {
         protocol: "http",
