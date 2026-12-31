@@ -8,7 +8,9 @@ import Script from "next/script";
 
 import { cn } from "@/lib/utils";
 
+import { BootReady } from "@/components/boot-ready";
 import { QueryProvider } from "@/components/query-client-provider";
+import { bootRecoveryScript } from "@/lib/boot-recovery";
 import { startParamRedirectScript } from "@/lib/start-param";
 
 import { RouteGuard } from "@/components/route-guard";
@@ -37,11 +39,16 @@ export default function RootLayout({
           content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
         />
         <script
+          id="boot-recovery"
+          dangerouslySetInnerHTML={{ __html: bootRecoveryScript }}
+        />
+        <script
           id="tg-start-param"
           dangerouslySetInnerHTML={{ __html: startParamRedirectScript }}
         />
       </head>
       <body className={cn("bg-background font-sans text-white antialiased")}>
+        <BootReady />
         <QueryProvider>
           <TelegramProvider>
             <WebVitals />
